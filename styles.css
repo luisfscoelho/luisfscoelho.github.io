@@ -1,0 +1,136 @@
+:root {
+  --background: #f3f5f5;
+  --sky-tint: #e5eaf3;
+  --ink: #182b3e;
+  --muted: #475b70;
+  --accent: #355677;
+  --accent-hover: #233d58;
+  --divider: #bfc9d7;
+  --button-border: #71859d;
+
+  color: var(--ink);
+  background: linear-gradient(150deg, var(--sky-tint), var(--background) 70%) fixed;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  width: min(100% - clamp(2rem, 9vw, 9rem), 76rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  row-gap: 0.5rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--divider);
+}
+
+.site-name {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.location {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.intro {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 9vw, 8rem);
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2.625rem, 6.3vw, 5.75rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.99;
+}
+
+h1 span {
+  display: block;
+  color: var(--accent);
+}
+
+.bio {
+  max-width: 46ch;
+  margin: 1.75rem 0 2rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.1875rem);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid var(--button-border);
+  border-radius: 0.375rem;
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  background: var(--sky-tint);
+}
+
+.social-links .primary-link {
+  border-color: var(--accent);
+  color: #fff;
+  background: var(--accent);
+}
+
+.social-links .primary-link:hover {
+  background: var(--accent-hover);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0.875rem;
+}
+
+@media (min-width: 52rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
