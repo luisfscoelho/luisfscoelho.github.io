@@ -63,10 +63,10 @@ body {
 
 h1 {
   margin: 0;
-  font-family: Georgia, serif;
+  font-family: "Noto Serif", "DejaVu Serif", "Liberation Serif", serif;
   font-size: clamp(2.625rem, 6.3vw, 5.75rem);
   font-weight: 400;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.02em;
   line-height: 0.99;
 }
 
@@ -122,7 +122,7 @@ a:focus-visible {
 .portrait {
   display: block;
   width: 100%;
-  max-width: 34rem;
+  max-width: min(100%, 18rem);
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -132,5 +132,9 @@ a:focus-visible {
 @media (min-width: 52rem) {
   .intro {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .portrait {
+    max-width: 34rem;
   }
 }
